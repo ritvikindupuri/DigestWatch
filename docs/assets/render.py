@@ -1,4 +1,4 @@
-"""Render the DigestWatch architecture diagram (docs/assets/architecture-v4.png).
+"""Render the DigestWatch architecture diagram (docs/assets/architecture-v5.png).
 
 Requires cairosvg. Docker and Kubernetes icons: Simple Icons (CC0). The header logo is docs/assets/logo.png."""
 
@@ -87,26 +87,39 @@ def diagram() -> str:
     for n in ("chat", "sched", "deploy"):
         x1, y1 = R(n)
         parts.append(arrow([(x1, y1), (bus, y1), (bus, P["bot"][1]), (L("bot")[0] - 2, P["bot"][1])]))
-    # Schedule shares a y with the bot, so the line is long enough for a short label.
-    labels.append(pill((R("sched")[0] + L("bot")[0]) / 2, P["sched"][1], "daily"))
-    labels.append(pill((R("chat")[0] + bus) / 2, P["chat"][1] - 22, "ask"))
+    # Labels sit in open gaps so 2-4 word pills do not overlap cards.
+    labels.append(pill(380, P["chat"][1] - 28, "ask a check"))
+    labels.append(pill((R("sched")[0] + L("bot")[0]) / 2, P["sched"][1] - 22, "daily re-check"))
+    labels.append(pill(370, 710, "after a deploy"))
     jx = 770
     parts.append(arrow([(R("bot")[0], P["bot"][1] - 30), (jx, P["bot"][1] - 30), (jx, P["cli"][1]), (L("cli")[0] - 2, P["cli"][1])]))
-    labels.append(pill(jx, (P["bot"][1] - 30 + P["cli"][1]) / 2, "check"))
+    labels.append(pill(jx, 481, "run a check"))
     parts.append(arrow([T("base"), (P["bot"][0], B("bot")[1] + 2)]))
+    labels.append(pill(P["bot"][0], 710, "trusted state"))
     parts.append(arrow([(R("base")[0], P["base"][1]), (jx, P["base"][1]), (jx, P["cmp"][1]), (L("cmp")[0] - 2, P["cmp"][1])]))
+    labels.append(pill(820, 884, "compare to baseline"))
     parts.append(arrow([B("cli"), (P["cmp"][0], T("cmp")[1] - 2)]))
+    labels.append(pill(P["cli"][0], 525, "fresh snapshot"))
     sx = 1170
     for n in ("registry", "sig", "cluster"):
         parts.append(arrow([(R("cli")[0], P["cli"][1] + 24), (sx, P["cli"][1] + 24), (sx, P[n][1]), (L(n)[0] - 2, P[n][1])],
                            accent="read", color=V, dashed=True, width=2.6))
+    read = dict(color=V, border="#C4B5FD")
+    labels.append(pill(1280, 140, "pull manifest + digest", **read))
+    labels.append(pill(1211, 410, "verify the signature", **read))
+    labels.append(pill(1211, 710, "running image IDs", **read))
     out_bus = 1570
     cx, cy = R("cmp")
     parts.append(arrow([(cx, cy), (out_bus, cy), (out_bus, P["report"][1]), (L("report")[0] - 2, P["report"][1])]))
+    labels.append(pill(1450, cy, "CONFIRMED findings"))
     parts.append(f'<path d="M{out_bus} {P["report"][1] + 16} L{out_bus} {P["alert"][1]}" stroke="#94A3B8" stroke-width="2.6" fill="none"/>')
     for n in ("gate", "fix", "alert"):
         parts.append(arrow([(out_bus, P[n][1]), (L(n)[0] - 2, P[n][1])]))
-    labels.append(pill((out_bus + L("alert")[0]) / 2, P["alert"][1] - 24, "alert"))
+    mid_out = (out_bus + L("report")[0]) / 2
+    labels.append(pill(mid_out, P["report"][1] - 22, "SARIF / JSON report"))
+    labels.append(pill(mid_out, P["gate"][1] - 22, "fail the build"))
+    labels.append(pill(mid_out, P["fix"][1] - 22, "digest pin + policy"))
+    labels.append(pill(mid_out, P["alert"][1] - 22, "new findings only"))
     cards = [
         ("chat", gi("chat"), "You", "Name the images", {}),
         ("sched", gi("clock"), "Schedule", "Checks run every day", {}),
@@ -142,7 +155,7 @@ def diagram() -> str:
 
 if __name__ == "__main__":
     svg = diagram()
-    open(os.path.join(HERE, "architecture-v4.svg"), "w").write(svg)
-    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(HERE, "architecture-v4.png"),
+    open(os.path.join(HERE, "architecture-v5.svg"), "w").write(svg)
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(HERE, "architecture-v5.png"),
                      output_width=W * 2, output_height=H * 2)
     print("rendered")
