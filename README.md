@@ -57,7 +57,7 @@ A local demo with a signed image, then a different image pushed over the same ta
 ## System architecture
 
 <p align="center">
-  <img src="docs/assets/architecture-v3.png" alt="How DigestWatch works" width="900">
+  <img src="docs/assets/architecture-v4.png" alt="How DigestWatch works" width="900">
 </p>
 
 1. **You** name the images and registries to watch. Checks run when you ask in chat, on a daily schedule, or after a deploy. You say yes or no to each fix; nothing is changed until you do.
@@ -126,8 +126,8 @@ After editing a skill or the instructions, rebuild the JSON with `python3 grokbo
 | `grokbot-template/routines/cluster-drift-check.md` | Daily running-vs-built comparison; read-only. |
 | `digestwatch/` | The engine: registry client, snapshot, checker, cluster, fixes, reports, CLI. |
 | `docs/DEMO-REPORT.md` | Full demo results. |
-| `docs/assets/logo.png` | The DigestWatch icon: a violet container cube with a check mark. |
-| `docs/assets/architecture-v3.svg`, `docs/assets/architecture-v3.png` | The figure above. |
+| `docs/assets/logo.png` | The DigestWatch icon used above: a purple hexagon. |
+| `docs/assets/architecture-v4.svg`, `docs/assets/architecture-v4.png` | The figure above. |
 | `demo/` | The script that rebuilds the local demo. |
 | `examples/` | Saved reports and the log from the demo run. |
 

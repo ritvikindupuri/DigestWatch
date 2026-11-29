@@ -1,4 +1,4 @@
-"""Render the DigestWatch architecture diagram (docs/assets/architecture-v3.png).
+"""Render the DigestWatch architecture diagram (docs/assets/architecture-v4.png).
 
 Requires cairosvg. Docker and Kubernetes icons: Simple Icons (CC0). The header logo is docs/assets/logo.png."""
 
@@ -142,7 +142,7 @@ def diagram() -> str:
 
 if __name__ == "__main__":
     svg = diagram()
-    open(os.path.join(HERE, "architecture-v3.svg"), "w").write(svg)
-    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(HERE, "architecture-v3.png"),
+    open(os.path.join(HERE, "architecture-v4.svg"), "w").write(svg)
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(HERE, "architecture-v4.png"),
                      output_width=W * 2, output_height=H * 2)
     print("rendered")
