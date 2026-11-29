@@ -8,7 +8,7 @@ import base64
 import cairosvg
 
 FONT = "DejaVu Sans"
-CARD_W, CARD_H = 196, 148
+CARD_W, CARD_H = 220, 168
 GRAY = "#64748B"
 LINE = "#94A3B8"
 INK = "#0F172A"
@@ -39,22 +39,21 @@ def defs(accents) -> str:
 
 
 def band(x, y, w, h, title) -> str:
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#F1F5F9" stroke="#E2E8F0" '
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="#F1F5F9" stroke="#E2E8F0" '
             f'stroke-width="1.5"/>'
-            f'<text x="{x + w / 2}" y="{y + 40}" text-anchor="middle" font-family="{FONT}" font-size="16" '
-            f'font-weight="bold" letter-spacing="2" fill="#475569">{esc(title)}</text>')
+            f'<text x="{x + w / 2}" y="{y + 46}" text-anchor="middle" font-family="{FONT}" font-size="20" '
+            f'font-weight="bold" letter-spacing="2.4" fill="#475569">{esc(title)}</text>')
 
 
-def card(cx, cy, icon_svg, title, sub, border="#CBD5E1", dashed=False, badge_svg=None) -> str:
+def card(cx, cy, icon_svg, title, sub="", border="#CBD5E1", dashed=False, badge_svg=None) -> str:
+    """Icon plus a short title. `sub` is ignored so cards stay title-only."""
     x, y = cx - CARD_W / 2, cy - CARD_H / 2
     dash = ' stroke-dasharray="8 6"' if dashed else ""
-    out = [f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="14" fill="#FFFFFF" '
+    out = [f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="16" fill="#FFFFFF" '
            f'stroke="{border}" stroke-width="2"{dash} filter="url(#shadow)"/>',
-           f'<image x="{cx - 30}" y="{y + 16}" width="60" height="60" href="{png_uri(icon_svg, 128)}"/>',
-           f'<text x="{cx}" y="{y + 104}" text-anchor="middle" font-family="{FONT}" font-size="19" '
-           f'font-weight="bold" fill="{INK}">{esc(title)}</text>',
-           f'<text x="{cx}" y="{y + 128}" text-anchor="middle" font-family="{FONT}" font-size="14" '
-           f'fill="{GRAY}">{esc(sub)}</text>']
+           f'<image x="{cx - 40}" y="{y + 22}" width="80" height="80" href="{png_uri(icon_svg, 160)}"/>',
+           f'<text x="{cx}" y="{y + 140}" text-anchor="middle" font-family="{FONT}" font-size="24" '
+           f'font-weight="bold" fill="{INK}">{esc(title)}</text>']
     if badge_svg:
         out.append(f'<image x="{x + CARD_W - 38}" y="{y + 10}" width="28" height="28" '
                    f'href="{png_uri(badge_svg, 64)}"/>')
