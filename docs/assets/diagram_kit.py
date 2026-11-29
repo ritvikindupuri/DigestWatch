@@ -8,7 +8,7 @@ import base64
 import cairosvg
 
 FONT = "DejaVu Sans"
-CARD_W, CARD_H = 220, 168
+CARD_W, CARD_H = 236, 184
 GRAY = "#64748B"
 LINE = "#94A3B8"
 INK = "#0F172A"
@@ -46,14 +46,19 @@ def band(x, y, w, h, title) -> str:
 
 
 def card(cx, cy, icon_svg, title, sub="", border="#CBD5E1", dashed=False, badge_svg=None) -> str:
-    """Icon plus a short title. `sub` is ignored so cards stay title-only."""
+    """Icon, a short title, and one optional plain-English subtitle."""
     x, y = cx - CARD_W / 2, cy - CARD_H / 2
     dash = ' stroke-dasharray="8 6"' if dashed else ""
     out = [f'<rect x="{x}" y="{y}" width="{CARD_W}" height="{CARD_H}" rx="16" fill="#FFFFFF" '
            f'stroke="{border}" stroke-width="2"{dash} filter="url(#shadow)"/>',
-           f'<image x="{cx - 40}" y="{y + 22}" width="80" height="80" href="{png_uri(icon_svg, 160)}"/>',
-           f'<text x="{cx}" y="{y + 140}" text-anchor="middle" font-family="{FONT}" font-size="24" '
+           f'<image x="{cx - 36}" y="{y + 16}" width="72" height="72" href="{png_uri(icon_svg, 160)}"/>',
+           f'<text x="{cx}" y="{y + 116}" text-anchor="middle" font-family="{FONT}" font-size="22" '
            f'font-weight="bold" fill="{INK}">{esc(title)}</text>']
+    if sub:
+        out.append(
+            f'<text x="{cx}" y="{y + 142}" text-anchor="middle" font-family="{FONT}" font-size="15" '
+            f'fill="{GRAY}">{esc(sub)}</text>'
+        )
     if badge_svg:
         out.append(f'<image x="{x + CARD_W - 38}" y="{y + 10}" width="28" height="28" '
                    f'href="{png_uri(badge_svg, 64)}"/>')

@@ -1,4 +1,4 @@
-"""Render the DigestWatch architecture diagram (docs/assets/architecture-v2.png).
+"""Render the DigestWatch architecture diagram (docs/assets/architecture-v3.png).
 
 Requires cairosvg. Docker and Kubernetes icons: Simple Icons (CC0). The header logo is docs/assets/logo.png."""
 
@@ -8,7 +8,7 @@ import re
 
 import cairosvg
 
-from diagram_kit import CARD_H, CARD_W, FONT, arrow, band, card, defs, legend
+from diagram_kit import CARD_H, CARD_W, FONT, arrow, band, card, defs, legend, pill
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICONS = os.path.join(HERE, "icons")
@@ -82,12 +82,17 @@ def diagram() -> str:
     for x, w, title in [(60, 280, "TRIGGERS"), (400, 340, "GROK BOT"), (800, 340, "DIGESTWATCH ENGINE"),
                         (1200, 340, "READ-ONLY SOURCES"), (1600, 540, "REPORT AND ALERT")]:
         parts.append(band(x, 50, w, 1060, title))
+    labels = []
     bus = 370
     for n in ("chat", "sched", "deploy"):
         x1, y1 = R(n)
         parts.append(arrow([(x1, y1), (bus, y1), (bus, P["bot"][1]), (L("bot")[0] - 2, P["bot"][1])]))
+    # Schedule shares a y with the bot, so the line is long enough for a short label.
+    labels.append(pill((R("sched")[0] + L("bot")[0]) / 2, P["sched"][1], "daily"))
+    labels.append(pill((R("chat")[0] + bus) / 2, P["chat"][1] - 22, "ask"))
     jx = 770
     parts.append(arrow([(R("bot")[0], P["bot"][1] - 30), (jx, P["bot"][1] - 30), (jx, P["cli"][1]), (L("cli")[0] - 2, P["cli"][1])]))
+    labels.append(pill(jx, (P["bot"][1] - 30 + P["cli"][1]) / 2, "check"))
     parts.append(arrow([T("base"), (P["bot"][0], B("bot")[1] + 2)]))
     parts.append(arrow([(R("base")[0], P["base"][1]), (jx, P["base"][1]), (jx, P["cmp"][1]), (L("cmp")[0] - 2, P["cmp"][1])]))
     parts.append(arrow([B("cli"), (P["cmp"][0], T("cmp")[1] - 2)]))
@@ -101,24 +106,26 @@ def diagram() -> str:
     parts.append(f'<path d="M{out_bus} {P["report"][1] + 16} L{out_bus} {P["alert"][1]}" stroke="#94A3B8" stroke-width="2.6" fill="none"/>')
     for n in ("gate", "fix", "alert"):
         parts.append(arrow([(out_bus, P[n][1]), (L(n)[0] - 2, P[n][1])]))
+    labels.append(pill((out_bus + L("alert")[0]) / 2, P["alert"][1] - 24, "alert"))
     cards = [
-        ("chat", gi("chat"), "You", {}),
-        ("sched", gi("clock"), "Schedule", {}),
-        ("deploy", gi("box"), "Deploy", {}),
-        ("bot", bot_icon(), "DigestWatch", {}),
-        ("base", gi("db"), "Baseline", {}),
-        ("cli", gi("term"), "Engine", {}),
-        ("cmp", gi("compare"), "Comparer", {}),
-        ("registry", brand_icon("docker"), "Registry", {"border": V, "dashed": True}),
-        ("sig", gi("shield"), "Signatures", {"border": V, "dashed": True}),
-        ("cluster", brand_icon("kubernetes"), "Cluster", {"border": V, "dashed": True}),
-        ("report", gi("report"), "Report", {}),
-        ("gate", gi("gate"), "CI gate", {}),
-        ("fix", gi("wrench"), "Fixes", {}),
-        ("alert", gi("alert"), "Alert", {}),
+        ("chat", gi("chat"), "You", "Name the images", {}),
+        ("sched", gi("clock"), "Schedule", "Checks run every day", {}),
+        ("deploy", gi("box"), "Deploy", "After a new release", {}),
+        ("bot", bot_icon(), "DigestWatch", "Explains what changed", {}),
+        ("base", gi("db"), "Baseline", "The state you trusted", {}),
+        ("cli", gi("term"), "Engine", "Takes a fresh snapshot", {}),
+        ("cmp", gi("compare"), "Comparer", "Looks for what changed", {}),
+        ("registry", brand_icon("docker"), "Registry", "Where your images live", {"border": V, "dashed": True}),
+        ("sig", gi("shield"), "Signatures", "Who signed the image", {"border": V, "dashed": True}),
+        ("cluster", brand_icon("kubernetes"), "Cluster", "What is running now", {"border": V, "dashed": True}),
+        ("report", gi("report"), "Report", "What changed, plainly", {}),
+        ("gate", gi("gate"), "CI gate", "Fails a risky build", {}),
+        ("fix", gi("wrench"), "Fixes", "Fixes you can apply", {}),
+        ("alert", gi("alert"), "Alert", "Only what is new", {}),
     ]
-    for n, icon, title, kw in cards:
-        parts.append(card(*P[n], icon, title, **kw))
+    for n, icon, title, sub, kw in cards:
+        parts.append(card(*P[n], icon, title, sub, **kw))
+    parts.extend(labels)
     leg, end = legend(0, 0, [
         ("line", ("#94A3B8", False, "flow"), "data flow"),
         ("line", (V, True, "read"), "read-only access"),
@@ -135,7 +142,7 @@ def diagram() -> str:
 
 if __name__ == "__main__":
     svg = diagram()
-    open(os.path.join(HERE, "architecture-v2.svg"), "w").write(svg)
-    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(HERE, "architecture-v2.png"),
+    open(os.path.join(HERE, "architecture-v3.svg"), "w").write(svg)
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(HERE, "architecture-v3.png"),
                      output_width=W * 2, output_height=H * 2)
     print("rendered")
