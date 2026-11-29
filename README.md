@@ -60,11 +60,11 @@ A local demo with a signed image, then a different image pushed over the same ta
   <img src="docs/assets/architecture.png" alt="How DigestWatch works" width="900">
 </p>
 
-1. **You** name the images and registries to watch, in chat, on a daily schedule, or after a deploy. You say yes or no to each fix.
-2. **DigestWatch** (the Grok Bot) runs the `image-tamper-check` skill and loads the baseline you accepted: digests, layers and the recorded signer.
-3. **Engine.** The `digestwatch` CLI (`baseline`, `check`, `cluster`) takes a fresh snapshot of every baselined image. The comparer checks tags, signatures and image config against that baseline.
-4. **Read-only sources.** The registry HTTP API (tags, manifests, config blobs), signatures (`cosign verify` when it is installed, otherwise the signature tag and OCI referrers), and `kubectl get pods` for the imageIDs that are running.
-5. **Report.** Findings in text, JSON and SARIF, with severity and CONFIRMED or SUSPECTED. A CI gate can exit 2 at a threshold you set. Fix snippets (pin by digest, a Kyverno policy) are ready to paste and are never applied on their own. The bot alerts only on what is new, in plain English.
+1. **You** name the images and registries to watch. Checks run when you ask in chat, on a daily schedule, or after a deploy. You say yes or no to each fix; nothing is changed until you do.
+2. **DigestWatch**, the Grok Bot, takes the request and loads the last state you accepted as trusted: each image's digest, its layers, and who signed it, if you recorded a signer.
+3. **Engine.** The `digestwatch` command-line tool takes a fresh snapshot of every image in that baseline. The comparer then checks whether a tag moved, a signature went missing or changed hands, or the image gained layers or a different start command.
+4. **Read-only sources.** The tool only reads. It asks the registry what each tag points at and what the image contains, checks for a signature when one is expected, and, if you have a cluster, looks at the image IDs of running pods.
+5. **Report.** You get a plain-English report of what changed, with a severity and whether each finding is CONFIRMED or SUSPECTED. The same result can fail a CI job at a threshold you set, and it offers ready-to-paste fixes, such as pinning an image by digest, but never applies them on its own. The bot messages you only about what is new.
 
 ## Tech stack
 
