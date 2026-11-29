@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "app-good-0",
+        "namespace": "prod"
+      },
+      "status": {
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "127.0.0.1:5055/demo/app:1.0.0",
+            "imageID": "127.0.0.1:5055/demo/app@sha256:d17d881d1d60b33ffe921f31c31a602026763b5415c29d58de871ece048d5dbd"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "app-tampered-1",
+        "namespace": "prod"
+      },
+      "status": {
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "127.0.0.1:5055/demo/app:1.0.0",
+            "imageID": "127.0.0.1:5055/demo/app@sha256:abefa3609a1bace3c9b77c4239b33e467e7f665916bc3eb151838829ce5d3106"
+          }
+        ]
+      }
+    }
+  ]
+}

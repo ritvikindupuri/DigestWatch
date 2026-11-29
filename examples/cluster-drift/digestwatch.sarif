@@ -1,0 +1,51 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "DigestWatch",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/ritvikindupuri/DigestWatch",
+          "rules": [
+            {
+              "id": "digestwatch/RUNNING_NE_BUILT",
+              "name": "RUNNING \u2260 BUILT",
+              "shortDescription": {
+                "text": "RUNNING \u2260 BUILT"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "digestwatch/RUNNING_NE_BUILT",
+          "level": "error",
+          "message": {
+            "text": "prod/app-tampered-1 container 'app' runs an image that is not the one you built or baselined. The node pulled a digest your pipeline never produced. The tag may have been swapped, or someone deployed from outside your pipeline. [CONFIRMED]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "127.0.0.1:5055/demo/app:1.0.0"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "status": "CONFIRMED",
+            "where": "prod/app-tampered-1",
+            "evidence": [
+              "running digest:  sha256:abefa3609a1bace3c9b77c4239b33e467e7f665916bc3eb151838829ce5d3106",
+              "allowed digests: sha256:d17d881d1d60"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

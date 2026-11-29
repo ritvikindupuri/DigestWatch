@@ -1,0 +1,7 @@
+DigestWatch check report  (2026-11-29T01:32:12Z)
+
+All clear: 2 image(s) checked, none changed since the baseline.
+
+Unchanged: 127.0.0.1:5055/demo/app:1.0.0, 127.0.0.1:5055/demo/app:latest
+
+CONFIRMED = a difference or failed check observed directly. SUSPECTED = judged risky from patterns, not proven malicious.

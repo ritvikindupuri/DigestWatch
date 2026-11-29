@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digestwatch"
+version = "0.1.0"
+description = "Watch trusted container image tags for swaps, lost signatures and new layers, in registries and running clusters (read-only)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Ritvik Indupuri"}]
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+digestwatch = "digestwatch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ritvikindupuri/DigestWatch"
+
+[tool.setuptools]
+packages = ["digestwatch"]

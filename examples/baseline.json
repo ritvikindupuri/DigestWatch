@@ -1,0 +1,99 @@
+{
+  "tool": "digestwatch",
+  "version": "0.1.0",
+  "created": "2026-11-29T01:32:12Z",
+  "images": {
+    "127.0.0.1:5055/demo/app:1.0.0": {
+      "name": "127.0.0.1:5055/demo/app:1.0.0",
+      "digest": "sha256:d17d881d1d60b33ffe921f31c31a602026763b5415c29d58de871ece048d5dbd",
+      "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "platforms": {
+        "single": {
+          "manifest_digest": "sha256:d17d881d1d60b33ffe921f31c31a602026763b5415c29d58de871ece048d5dbd",
+          "layers": [
+            "sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471",
+            "sha256:f327088131fbd9415032eed971795be2a0bae876928a34b8e839a88afd0f9370"
+          ],
+          "entrypoint": [
+            "/bin/cat",
+            "/app.txt"
+          ],
+          "cmd": [],
+          "user": "",
+          "env_names": [
+            "PATH",
+            "APP_MODE"
+          ],
+          "env_hashes": {
+            "PATH": "ce908b8efad4",
+            "APP_MODE": "ab8e18ef4ebe"
+          },
+          "history": [
+            "ADD alpine-minirootfs-3.20.10-x86_64.tar.gz / # buildkit",
+            "RUN echo \"app v1.0.0\" > /app.txt"
+          ]
+        }
+      },
+      "signature": {
+        "checked_by": "cosign",
+        "present": true,
+        "verified": true,
+        "object_digest": "sha256:286a59069c0e56e6b201c0666277094288216553907be0f5427ff085b345b345",
+        "attestation_present": false,
+        "signer": "key:705f61f989c614a9",
+        "detail": ""
+      },
+      "taken_at": "2026-11-29T01:32:12Z",
+      "expected_signer": {
+        "key": "examples/demo-cosign.pub",
+        "tlog": "skip"
+      }
+    },
+    "127.0.0.1:5055/demo/app:latest": {
+      "name": "127.0.0.1:5055/demo/app:latest",
+      "digest": "sha256:d17d881d1d60b33ffe921f31c31a602026763b5415c29d58de871ece048d5dbd",
+      "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "platforms": {
+        "single": {
+          "manifest_digest": "sha256:d17d881d1d60b33ffe921f31c31a602026763b5415c29d58de871ece048d5dbd",
+          "layers": [
+            "sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471",
+            "sha256:f327088131fbd9415032eed971795be2a0bae876928a34b8e839a88afd0f9370"
+          ],
+          "entrypoint": [
+            "/bin/cat",
+            "/app.txt"
+          ],
+          "cmd": [],
+          "user": "",
+          "env_names": [
+            "PATH",
+            "APP_MODE"
+          ],
+          "env_hashes": {
+            "PATH": "ce908b8efad4",
+            "APP_MODE": "ab8e18ef4ebe"
+          },
+          "history": [
+            "ADD alpine-minirootfs-3.20.10-x86_64.tar.gz / # buildkit",
+            "RUN echo \"app v1.0.0\" > /app.txt"
+          ]
+        }
+      },
+      "signature": {
+        "checked_by": "cosign",
+        "present": true,
+        "verified": true,
+        "object_digest": "sha256:286a59069c0e56e6b201c0666277094288216553907be0f5427ff085b345b345",
+        "attestation_present": false,
+        "signer": "key:705f61f989c614a9",
+        "detail": ""
+      },
+      "taken_at": "2026-11-29T01:32:12Z",
+      "expected_signer": {
+        "key": "examples/demo-cosign.pub",
+        "tlog": "skip"
+      }
+    }
+  }
+}
