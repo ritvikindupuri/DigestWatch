@@ -31,7 +31,7 @@ The bot calls the **DigestWatch engine** (`digestwatch` CLI) in this repo. The e
 | **PLATFORMS CHANGED** | An architecture was added or removed from a multi-platform image |
 | **RUNNING ≠ BUILT** | A running pod's image digest (from `kubectl`) is not in the baseline or in your pipeline's allowlist |
 
-A local demo with a signed image, then a different image pushed over the same tags, produced **10 findings, all CONFIRMED: 2 tag moves and 2 missing signatures (all CRITICAL), 2 changed entrypoints, 2 changed environments, and 2 sets of added layers** (the exit code for a `--fail-on HIGH` gate was 2). An unchanged re-check right before it was clean. Full results: [docs/DEMO-REPORT.md](docs/DEMO-REPORT.md).
+A local demo with a signed image, then a different image pushed over the same tags, produced **10 findings, all CONFIRMED: 2 tag moves and 2 missing signatures (all CRITICAL), 2 changed entrypoints, 2 changed environments, and 2 sets of added layers** (the exit code for a `--fail-on HIGH` gate was 2). An unchanged re-check right before it was clean. Full results: [docs/DEMO-REPORT.md](docs/DEMO-REPORT.md). The recording is [docs/demo.mp4](docs/demo.mp4).
 
 **Guardrails**
 

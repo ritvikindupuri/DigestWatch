@@ -1,4 +1,4 @@
-DigestWatch check report  (2026-11-29T01:32:13Z)
+DigestWatch check report  (2026-11-29T15:07:36Z)
 
 10 finding(s) across 2 image(s): worst is CRITICAL. 10 CONFIRMED, 0 SUSPECTED.
 

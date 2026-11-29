@@ -1,7 +1,7 @@
 {
   "tool": "digestwatch",
   "version": "0.1.0",
-  "created": "2026-11-29T01:32:12Z",
+  "created": "2026-11-29T15:07:14Z",
   "images": {
     "127.0.0.1:5055/demo/app:1.0.0": {
       "name": "127.0.0.1:5055/demo/app:1.0.0",
@@ -38,14 +38,14 @@
         "checked_by": "cosign",
         "present": true,
         "verified": true,
-        "object_digest": "sha256:286a59069c0e56e6b201c0666277094288216553907be0f5427ff085b345b345",
+        "object_digest": "sha256:335f5837369f7782407e8eb92d281b86999f1a84e845dfe86c915df5a799b3f3",
         "attestation_present": false,
-        "signer": "key:705f61f989c614a9",
+        "signer": "key:5e2acc9d02066c83",
         "detail": ""
       },
-      "taken_at": "2026-11-29T01:32:12Z",
+      "taken_at": "2026-11-29T15:07:14Z",
       "expected_signer": {
-        "key": "examples/demo-cosign.pub",
+        "key": "/workspace/digestwatch/examples/demo-cosign.pub",
         "tlog": "skip"
       }
     },
@@ -84,14 +84,14 @@
         "checked_by": "cosign",
         "present": true,
         "verified": true,
-        "object_digest": "sha256:286a59069c0e56e6b201c0666277094288216553907be0f5427ff085b345b345",
+        "object_digest": "sha256:335f5837369f7782407e8eb92d281b86999f1a84e845dfe86c915df5a799b3f3",
         "attestation_present": false,
-        "signer": "key:705f61f989c614a9",
+        "signer": "key:5e2acc9d02066c83",
         "detail": ""
       },
-      "taken_at": "2026-11-29T01:32:12Z",
+      "taken_at": "2026-11-29T15:07:14Z",
       "expected_signer": {
-        "key": "examples/demo-cosign.pub",
+        "key": "/workspace/digestwatch/examples/demo-cosign.pub",
         "tlog": "skip"
       }
     }

@@ -2,7 +2,7 @@
   "tool": "digestwatch",
   "version": "0.1.0",
   "mode": "check",
-  "generated_at": "2026-11-29T01:32:12Z",
+  "generated_at": "2026-11-29T15:07:21Z",
   "images_checked": 2,
   "worst_severity": "NONE",
   "findings": [],
