@@ -60,11 +60,11 @@ A local demo with a signed image, then a different image pushed over the same ta
   <img src="docs/assets/architecture.png" alt="How DigestWatch works" width="900">
 </p>
 
-1. **You** tell the bot which images and registries to watch, and say yes or no to each fix.
-2. **DigestWatch** (the Grok Bot) runs the `image-tamper-check` skill and loads the baseline you accepted.
-3. **Engine.** The `digestwatch` CLI takes a fresh snapshot of every baselined image and compares it with the baseline.
-4. **Read-only sources.** The registry API (tags, manifests, config blobs), cosign signatures (`cosign verify`, or the signature tag and OCI referrers), and `kubectl get pods` for what is running.
-5. **Report.** Findings with severity and CONFIRMED or SUSPECTED, JSON and SARIF for CI, an exit code, and fix snippets. The bot explains anything new in plain English.
+1. **You** name the images and registries to watch, in chat, on a daily schedule, or after a deploy. You say yes or no to each fix.
+2. **DigestWatch** (the Grok Bot) runs the `image-tamper-check` skill and loads the baseline you accepted: digests, layers and the recorded signer.
+3. **Engine.** The `digestwatch` CLI (`baseline`, `check`, `cluster`) takes a fresh snapshot of every baselined image. The comparer checks tags, signatures and image config against that baseline.
+4. **Read-only sources.** The registry HTTP API (tags, manifests, config blobs), signatures (`cosign verify` when it is installed, otherwise the signature tag and OCI referrers), and `kubectl get pods` for the imageIDs that are running.
+5. **Report.** Findings in text, JSON and SARIF, with severity and CONFIRMED or SUSPECTED. A CI gate can exit 2 at a threshold you set. Fix snippets (pin by digest, a Kyverno policy) are ready to paste and are never applied on their own. The bot alerts only on what is new, in plain English.
 
 ## Tech stack
 

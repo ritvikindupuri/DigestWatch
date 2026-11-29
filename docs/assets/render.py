@@ -84,51 +84,44 @@ def diagram() -> str:
         parts.append(band(x, 40, w, 920, title))
     labels = []
     bus = 410
-    for n, lab in [("chat", "ask"), ("sched", "daily"), ("deploy", "deploy")]:
+    for n, lab in [("chat", "ask"), ("sched", "daily")]:
         x1, y1 = R(n)
         parts.append(arrow([(x1, y1), (bus, y1), (bus, P["bot"][1]), (L("bot")[0] - 2, P["bot"][1])]))
         labels.append(pill((x1 + bus) / 2, y1, lab))
-    # bot -> cli (check), bot -> cmp is via cli
+    # deploy has no pill: the card already says Deploy
+    x1, y1 = R("deploy")
+    parts.append(arrow([(x1, y1), (bus, y1), (bus, P["bot"][1]), (L("bot")[0] - 2, P["bot"][1])]))
     jx = 705
     parts.append(arrow([(R("bot")[0], P["bot"][1] - 30), (jx, P["bot"][1] - 30), (jx, P["cli"][1]), (L("cli")[0] - 2, P["cli"][1])]))
     labels.append(pill(jx, (P["bot"][1] - 30 + P["cli"][1]) / 2, "check"))
     parts.append(arrow([T("base"), (P["bot"][0], B("bot")[1] + 2)]))
-    labels.append(pill(P["bot"][0], (T("base")[1] + B("bot")[1]) / 2, "accepted state"))
     parts.append(arrow([(R("base")[0], P["base"][1]), (jx, P["base"][1]), (jx, P["cmp"][1] + 45), (L("cmp")[0] - 2, P["cmp"][1] + 45)]))
-    labels.append(pill(jx, (P["base"][1] + P["cmp"][1] + 45) / 2, "baseline.json"))
     parts.append(arrow([B("cli"), (P["cmp"][0], T("cmp")[1] - 2)]))
-    labels.append(pill(P["cli"][0], (B("cli")[1] + T("cmp")[1]) / 2, "fresh snapshot"))
-    # cli reads sources (read-only, violet dashed)
     sx = 1040
-    for n, lab, dy in [("registry", "HTTP API", 0), ("sig", "cosign verify", 0), ("cluster", "kubectl get pods", 0)]:
+    for n in ("registry", "sig", "cluster"):
         parts.append(arrow([(R("cli")[0], P["cli"][1] + 20), (sx, P["cli"][1] + 20), (sx, P[n][1]), (L(n)[0] - 2, P[n][1])],
                            accent="read", color=V, dashed=True))
-        labels.append(pill((sx + L(n)[0]) / 2 + 10, P[n][1], lab, color=V, border="#C4B5FD"))
-    # comparer -> report bus
     out_bus = 1590
     cx, cy = R("cmp")
     parts.append(arrow([(cx, cy), (out_bus, cy), (out_bus, P["report"][1]), (L("report")[0] - 2, P["report"][1])]))
-    labels.append(pill(1010, cy, "findings"))
     parts.append(f'<path d="M{out_bus} {P["report"][1] + 14} L{out_bus} {P["alert"][1]}" stroke="#94A3B8" stroke-width="2.4" fill="none"/>')
     for n in ("gate", "fix", "alert"):
         parts.append(arrow([(out_bus, P[n][1]), (L(n)[0] - 2, P[n][1])]))
-    for n, lab in (("gate", "--fail-on"), ("fix", "ready to paste"), ("alert", "new only")):
-        labels.append(pill((out_bus + L(n)[0]) / 2 + 6, P[n][1] - 24, lab))
     cards = [
-        ("chat", gi("chat"), "Owner chat", "watch these images", {}),
+        ("chat", gi("chat"), "You", "name the images", {}),
         ("sched", gi("clock"), "Schedule", "daily re-check", {}),
-        ("deploy", gi("box"), "Deploy", "or new release", {}),
-        ("bot", bot_icon(), "DigestWatch bot", "tamper-check skill", {}),
-        ("base", gi("db"), "Baseline", "digests, layers, signer", {}),
-        ("cli", gi("term"), "digestwatch CLI", "baseline, check, cluster", {}),
-        ("cmp", gi("compare"), "Comparer", "tag, signature, config", {}),
-        ("registry", brand_icon("docker"), "Registry", "tags, manifests, blobs", {"border": V, "dashed": True}),
-        ("sig", gi("shield"), "Signatures", "cosign, if present", {"border": V, "dashed": True}),
-        ("cluster", brand_icon("kubernetes"), "Cluster pods", "running imageIDs", {"border": V, "dashed": True}),
-        ("report", gi("report"), "Report", "text, JSON, SARIF", {}),
-        ("gate", gi("gate"), "CI gate", "exit 2 on threshold", {}),
-        ("fix", gi("wrench"), "Fix snippets", "pin, Kyverno policy", {}),
-        ("alert", gi("alert"), "Plain-English alert", "only what is new", {}),
+        ("deploy", gi("box"), "Deploy", "or a release", {}),
+        ("bot", bot_icon(), "DigestWatch", "the bot", {}),
+        ("base", gi("db"), "Baseline", "accepted state", {}),
+        ("cli", gi("term"), "Engine", "the CLI", {}),
+        ("cmp", gi("compare"), "Comparer", "vs the baseline", {}),
+        ("registry", brand_icon("docker"), "Registry", "tags and manifests", {"border": V, "dashed": True}),
+        ("sig", gi("shield"), "Signatures", "if present", {"border": V, "dashed": True}),
+        ("cluster", brand_icon("kubernetes"), "Cluster", "running pods", {"border": V, "dashed": True}),
+        ("report", gi("report"), "Report", "text and JSON", {}),
+        ("gate", gi("gate"), "CI gate", "exit 2", {}),
+        ("fix", gi("wrench"), "Fixes", "ready to paste", {}),
+        ("alert", gi("alert"), "Alert", "new findings", {}),
     ]
     for n, icon, title, sub, kw in cards:
         parts.append(card(*P[n], icon, title, sub, **kw))
