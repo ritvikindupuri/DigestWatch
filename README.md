@@ -14,6 +14,9 @@
   <a href="TEMPLATE_LINK"><img alt="Get the bot" src="https://img.shields.io/badge/Get%20the%20bot-x.ai-444"></a>
 </p>
 
+**Technical documentation:** [DigestWatch Technical Documentation (PDF)](docs/DigestWatch_Technical_Documentation.pdf).
+
+
 ## Overview
 
 DigestWatch is a Grok Bot that watches the container images your organization trusts and tells you, in plain English, when one of them is no longer the image you approved. It answers one question: **is the image behind this name still the one we trusted, and is that the one actually running?** This repo is the recipe: open the [Bot template link](TEMPLATE_LINK) and import the bot, or create the bot by hand from [`grokbot-template/digestwatch-template.json`](grokbot-template/digestwatch-template.json).
@@ -125,6 +128,7 @@ After editing a skill or the instructions, rebuild the JSON with `python3 grokbo
 | `grokbot-template/routines/daily-recheck.md` | Daily registry re-check; messages only on new findings. |
 | `grokbot-template/routines/cluster-drift-check.md` | Daily running-vs-built comparison; read-only. |
 | `digestwatch/` | The engine: registry client, snapshot, checker, cluster, fixes, reports, CLI. |
+| `docs/DigestWatch_Technical_Documentation.pdf` | Technical documentation: how each check works, the rules, the CLI and the limits. |
 | `docs/DEMO-REPORT.md` | Full demo results. |
 | `docs/assets/logo.png` | The DigestWatch icon used above: a purple hexagon. |
 | `docs/assets/architecture-v5.svg`, `docs/assets/architecture-v5.png` | The figure above. |
